@@ -1,19 +1,51 @@
 ---
-layout: main
+layout: base
 ---
-{% for post in paginator.posts %}
-<article class="post">
-  {% if post.img %}
-    <a class="post-thumbnail" style="background-image: url({{"/assets/img/" | prepend: site.baseurl | append : post.img}})" href="{{post.url | prepend: site.baseurl}}"></a>
-  {% else %}
-  {% endif %}
-  <div class="post-content">
-    <h2 class="post-title"><a href="{{post.url | prepend: site.baseurl}}">{{post.title}}</a></h2>
-    <p>{{ post.content | strip_html | truncatewords: 15 }}</p>
-    <span class="post-date">{{post.date | date: '%Y, %b %d'}}&nbsp;&nbsp;&nbsp;—&nbsp;</span>
-    <span class="post-words">{% capture words %}{{ post.content | number_of_words }}{% endcapture %}{% unless words contains "-" %}{{ words | plus: 250 | divided_by: 250 | append: " minute read" }}{% endunless %}</span>
-  </div>
-</article>
-{% endfor %}
+<div class="wrapper">
+  <header>
+    {% if site.compass.logo %}
+    <div class="logo-container">
+      <a class="logo" href="{{ page.baseurl }}"
+        style="background-image: url('{{ site.baseurl }}{{ site.compass.logo }}')"></a>
+    </div>
+    {% endif %}
 
-{% include pagination.html %}
+    {% if site.compass.author %}
+    <div class="author-container">
+      <h1>{{ site.compass.author }}</h1>
+    </div>
+    {% endif %}
+
+    {% if site.compass.tagline %}
+    <div class="tagline-container">
+      <u>{{ site.compass.tagline }}</u>
+    </div>
+    {% endif %}
+
+    <ul class="fa-ul main-list">
+      <li class="main-list-item">
+        <span class="fa fa-github fa-lg main-list-item-icon"></span>
+        <a href="https://github.com/OrigamiFolds">GitHub Repository</a>
+      </li>
+      <li class="main-list-item">
+        <span class="fa fa-user fa-lg main-list-item-icon"></span>
+        <a href="https://www.origamifolds.net/Tech-Blog/">My Tech Blog</a>
+      </li>
+      <li class="main-list-item">
+        <span class="fa fa-briefcase fa-lg main-list-item-icon"></span>
+        <a href="https://www.origamifolds.net/Portfolio">Portfolio</a>
+      </li>
+      <li class="main-list-item">
+        <span class="fa fa-file fa-lg main-list-item-icon"></span>
+        <a href="https://www.origamifolds.net/resume">Resume</a>
+      </li>
+    </ul>
+  </header>
+  <main>
+    {% if site.compass.include_content %}
+    <div class="content">
+      {% include content.html %}
+    </div>
+    {% endif %}
+  </main>
+</div>
